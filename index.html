@@ -90,6 +90,19 @@ html.rise .tiles:not(.in) i:nth-child(2){transform:translate(190%,-70%) rotate(2
 html.rise .tiles:not(.in) i:nth-child(3){transform:translate(-120%,55%) rotate(-18deg)}
 html.rise .tiles:not(.in) i:nth-child(4){transform:translate(-95%,-80%) rotate(12deg)}
 
+/* In the game: the gondola's own ride (a muted loop, starts when seen), the store screenshots (they carry their own captions), a 30 s preview that downloads only when played */
+.game{padding:2vh 0 8vh;text-align:center}
+.game h2{margin-bottom:1.6rem}
+.ride{width:min(340px,86vw);margin:0 auto 2.4rem}
+.ride video,.ride img{display:block;width:100%;height:auto;aspect-ratio:560/624;border-radius:9%/8%;background:#e8c9dc;box-shadow:0 18px 30px -22px rgba(43,33,64,.7),0 1px 0 rgba(255,255,255,.45) inset}
+.cap{font:600 .78rem/1.3 var(--sans);letter-spacing:.24em;text-transform:uppercase;margin-top:.9rem}
+.strip{list-style:none;margin:0;padding:6px 16px 20px;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;-webkit-overflow-scrolling:touch}
+.strip li{flex:0 0 min(64vw,240px);scroll-snap-align:center}
+.strip img{display:block;width:100%;height:auto;border-radius:6.5%/3%;box-shadow:0 18px 30px -22px rgba(43,33,64,.7)}
+@media(min-width:1100px){.strip{display:grid;grid-template-columns:repeat(6,1fr);width:min(1100px,100% - 32px);margin:0 auto;padding:6px 0 20px;overflow:visible}}
+.preview{width:min(264px,70vw);margin:1.2rem auto 0}
+.preview video{display:block;width:100%;height:auto;aspect-ratio:396/858;border-radius:7%/3.2%;background:#fff;box-shadow:0 18px 30px -22px rgba(43,33,64,.7)}
+.free{margin:1.8rem auto 0;width:min(30rem,100% - 32px);font-size:.95rem}
 footer{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 10px;padding:0 16px calc(22px + env(safe-area-inset-bottom));font-size:.9rem}
 footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
 
@@ -132,6 +145,33 @@ html.calm .rv,html.calm .tiles i{opacity:1!important;transform:none!important}
   <div class="tiles rv" role="img" aria-label="A stone with five tiles in a row, from coral to violet. The two end tiles carry Tona’s dot."><i class="dot" style="--c:#fb8371"></i><i style="--c:#dd8190"></i><i style="--c:#be7caa"></i><i style="--c:#a175c1"></i><i class="dot" style="--c:#846cd4"></i></div>
   <p class="verse lead rv"><span>Go gently now, at your own pace:</span></p>
   <p class="refrain rv">for every colour has a place.</p>
+</section>
+
+<!-- In the game: the gondola ride recorded from the game itself, the six App Store screenshots (lazy), the 30 s app preview (loaded only on play) -->
+<section class="game" aria-labelledby="game-h">
+  <h2 id="game-h" class="rv">In the game</h2>
+  <figure class="ride rv" style="margin-top:0">
+    <video id="ride" muted loop playsinline preload="none" poster="assets/img/shots/gondola-poster.webp" width="560" height="624" aria-label="Tona hops into a little gondola that rolls along a cable from one stone to the next, swinging a little as it goes.">
+      <source data-src="assets/video/gondola.mp4" type="video/mp4">
+    </video>
+    <figcaption class="cap">Between boards, Tona takes the scenic route</figcaption>
+  </figure>
+  <ul class="strip rv" role="region" aria-label="Screenshots from the game, scroll sideways" tabindex="0">
+    <li><img src="assets/img/shots/hero.webp" width="520" height="1130" loading="lazy" alt="Tona’s Stones, a quiet game of colour, and a very small keeper. Tona stands on a floating stone beside stones built from cubes in the shape of a whale, a rainbow and a ring of blue cubes."></li>
+    <li><img src="assets/img/shots/swap.webp" width="520" height="1130" loading="lazy" alt="Pick up, drop home: every colour has a place. A board of tiles fading from deep orange to violet, with one tile lifted to swap."></li>
+    <li><img src="assets/img/shots/harmony.webp" width="520" height="1130" loading="lazy" alt="No timer, no rush: watch every gradient fall into place. A solved board of pink-to-blue tiles marked Perfect, with three gems, 51 moves against a par of 51, and Tona cheering."></li>
+    <li><img src="assets/img/shots/cube.webp" width="520" height="1130" loading="lazy" alt="3D boards: turn the puzzle in your hands. Four coloured cubes float in the air with empty spots between them, and a tray of more cubes waits below."></li>
+    <li><img src="assets/img/shots/gondola.webp" width="520" height="1130" loading="lazy" alt="Between boards, Tona takes the scenic route: Tona rides in a small gondola hanging from a cable above a solved board."></li>
+    <li><img src="assets/img/shots/skies.webp" width="520" height="1130" loading="lazy" alt="240 boards, sixteen skies: the Chapters screen shows fifteen gradient swatches per chapter, and a banner announces a new Daily Colour every day, the same for everyone."></li>
+  </ul>
+  <figure class="preview rv">
+    <video controls preload="none" playsinline poster="assets/img/shots/preview-poster.webp" width="396" height="858" aria-label="A 30-second preview of the game, with its own music and sounds and no speech: Tona and the wind in the intro, a board being solved, the ripple of a win, a 3D board and the title.">
+      <source src="assets/video/preview.mp4" type="video/mp4">
+      <a href="assets/video/preview.mp4">Watch the 30-second preview (MP4, 1.2 MB)</a>
+    </video>
+    <figcaption class="cap">A 30-second look</figcaption>
+  </figure>
+  <p class="free rv">Free to play, with a few ads. One small purchase removes them for good.</p>
 </section>
 </main>
 

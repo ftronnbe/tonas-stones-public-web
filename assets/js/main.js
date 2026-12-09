@@ -33,6 +33,22 @@
     pieces.forEach((p) => io.observe(p));
   }
 
+  // ---------- The gondola ride: the game's own clip, loaded and played only while it is on screen ----------
+  // It never downloads until it nears the screen, never plays while motion is paused (the still poster stays),
+  // and stops when it scrolls away or the tab is hidden. The 30 s preview below it plays only when asked.
+  (function ride() {
+    const v = $('#ride'); if (!v || !('IntersectionObserver' in window)) return;
+    let seen = false;
+    const sync = () => {
+      if (calm || !seen || document.hidden) { v.pause(); return; }
+      if (!v.querySelector('source[src]')) { const s = v.querySelector('source[data-src]'); if (s) { s.src = s.dataset.src; v.load(); } }
+      const p = v.play(); if (p && p.catch) p.catch(() => {});
+    };
+    new IntersectionObserver((es) => { seen = es[0].isIntersecting; sync(); }, { rootMargin: '120px 0px', threshold: 0.15 }).observe(v);
+    document.addEventListener('visibilitychange', sync); calmListeners.push(sync);
+  })();
+  calmListeners.push((c) => { if (c) $$('video').forEach((v) => v.pause()); });
+
   // ---------- Motes: the soft white specks that drift through the game's sky ----------
   (function motes() {
     const cv = $('#motes'); if (!cv || !cv.getContext) return;

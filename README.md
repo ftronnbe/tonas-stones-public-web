@@ -12,12 +12,15 @@ Live: <https://ftronnbe.github.io/colony-public-web/>
 
 ## What the start page is
 
-Two phone screens, one soft sky, nothing else.
+Three short screens, one soft sky.
 
 1. **Tona** on her stone (the game's own rigged model, alive), the name, "a quiet game of colour" and the "Coming soon to the App Store" note.
-2. **Tona's story**: the five short rhymed pieces the game shows at first launch (`Story.introLines` in `Colory/Model/Story.swift` in the app repo), word for word and line for line, rising in softly one after another as they are reached; five CSS tiles settle into a row; the last piece is the refrain, "every colour has a place". Then the footer: privacy policy, contact, © 2026 Flipware.
+2. **Tona's story**: the five short rhymed pieces the game shows at first launch (`Story.introLines` in `Colory/Model/Story.swift` in the app repo), word for word and line for line, rising in softly one after another as they are reached; five CSS tiles settle into a row; the last piece is the refrain, "every colour has a place".
+3. **In the game**: (a) the gondola's own ride, recorded from the game (`assets/video/gondola.mp4`, 4.5 s muted loop, 156 kB; it downloads only when it nears the screen, plays only while visible, and stays a still poster under "Pause motion" or reduced motion); (b) the six App Store screenshots in a sideways strip (`assets/img/shots/*.webp`, 520 px, lazy-loaded; they carry their own captions, so the `alt` text repeats them); (c) the 30-second app preview (`assets/video/preview.mp4`, 1.2 MB, `preload="none"`, only loaded when played); (d) one line: free to play with a few ads, one small purchase removes them (no price, per Guideline 2.3.7). Then the footer: privacy policy, contact, © 2026 Flipware.
 
 No chapters, no boards to play, no clip viewer, no feature list. Keep it that way: if something is added, something else goes.
+
+**Refreshing the pictures.** Screenshots and the preview come from the app repo's `fastlane/screenshots/en-US/iPhone-0N_*.jpg` and `fastlane/app_previews/en-US/*.mp4` (`cwebp -q 80 -resize 520 0` for the stills; `ffmpeg ... scale=396:-2 -crf 30 -c:a aac -b:a 56k` for the preview). The gondola loop is `xcrun simctl io <udid> recordVideo` of the app launched with `-seen -noads -noreminders -nobubble -nogifts -filmstory -gondolatrip`, cut at 3.0 to 7.5 s and cropped to the ride (`crop=1320:1470:0:330,scale=560:-2`). The favicon and the touch icon come from the app's Keeper icon preview (`Colory/Assets.xcassets/IconPreview-AppIcon.imageset`).
 
 **The words are the game's.** When the story changes in the app, change it here too, keeping one `<span>` per line. The name is set as a plain wordmark in the display serif until a logo is chosen.
 
