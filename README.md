@@ -1,14 +1,14 @@
 # Tona’s Stones: the website
 
 Public site for **Tona’s Stones**, the iPhone and iPad colour puzzle by Flipware (bundle id `com.filip.colory`): a very small start page and the privacy policy.
-Plain HTML, CSS and JavaScript, published with GitHub Pages from `main`, folder `/` (root). There is no build step for the pages: what is in the repo is what is served. (The repo and the URL keep their old name, `colony-public-web`.)
+Plain HTML, CSS and JavaScript, published with GitHub Pages from `main`, folder `/` (root). There is no build step for the pages: what is in the repo is what is served. (The repo and the URL keep their old name, `tonas-stones-public-web`.)
 
-Live: <https://ftronnbe.github.io/colony-public-web/>
+Live: <https://ftronnbe.github.io/tonas-stones-public-web/>
 
 | Page | URL |
 |---|---|
-| Start page | https://ftronnbe.github.io/colony-public-web/ |
-| Privacy policy (the App Store Connect privacy URL) | https://ftronnbe.github.io/colony-public-web/privacy.html |
+| Start page | https://ftronnbe.github.io/tonas-stones-public-web/ |
+| Privacy policy (the App Store Connect privacy URL) | https://ftronnbe.github.io/tonas-stones-public-web/privacy.html |
 
 ## What the start page is
 
