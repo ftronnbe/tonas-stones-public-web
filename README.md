@@ -1,6 +1,6 @@
 # Tona’s Stones: the website
 
-Public site for **Tona’s Stones**, the iPhone and iPad colour puzzle by Flipware (bundle id `com.filip.colory`): a very small start page and the privacy policy.
+Public site for **Tona’s Stones**, the iPhone and iPad colour puzzle by Filip Trönnberg (bundle id `com.filip.colory`): a very small start page and the privacy policy.
 Plain HTML, CSS and JavaScript, published with GitHub Pages from `main`, folder `/` (root). There is no build step for the pages: what is in the repo is what is served. (The repo and the URL keep their old name, `tonas-stones-public-web`.)
 
 Live: <https://ftronnbe.github.io/tonas-stones-public-web/>
