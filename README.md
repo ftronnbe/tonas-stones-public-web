@@ -1,6 +1,6 @@
 # Tona’s Stones: the website
 
-Public site for **Tona’s Stones**, the iPhone and iPad colour puzzle by Filip Trönnberg (bundle id `com.filip.colory`): a very small start page and the privacy policy.
+Public site for **Tona’s Stones**, the iPhone and iPad colour puzzle by Linda Storvall and Filip Trönnberg (bundle id `com.filip.colory`): a very small start page and the privacy policy.
 Plain HTML, CSS and JavaScript, published with GitHub Pages from `main`, folder `/` (root). There is no build step for the pages: what is in the repo is what is served. (The repo and the URL keep their old name, `tonas-stones-public-web`.)
 
 Live: <https://ftronnbe.github.io/tonas-stones-public-web/>
@@ -16,7 +16,7 @@ Three short screens, one soft sky.
 
 1. **Tona** on her stone (the game's own rigged model, alive), the name, "a quiet game of colour" and the "Coming soon to the App Store" note.
 2. **Tona's story**: the five short rhymed pieces the game shows at first launch (`Story.introLines` in `Colory/Model/Story.swift` in the app repo), word for word and line for line, rising in softly one after another as they are reached; five CSS tiles settle into a row; the last piece is the refrain, "every colour has a place".
-3. **In the game**: (a) the gondola's own ride, recorded from the game (`assets/video/gondola.mp4`, 4.5 s muted loop, 156 kB; it downloads only when it nears the screen, plays only while visible, and stays a still poster under "Pause motion" or reduced motion); (b) the six App Store screenshots in a sideways strip (`assets/img/shots/*.webp`, 520 px, lazy-loaded; they carry their own captions, so the `alt` text repeats them); (c) the 30-second app preview (`assets/video/preview.mp4`, 1.2 MB, `preload="none"`, only loaded when played); (d) one line: free to play with a few ads, one small purchase removes them (no price, per Guideline 2.3.7). Then the footer: privacy policy, contact, © 2026 Flipware.
+3. **In the game**: (a) the gondola's own ride, recorded from the game (`assets/video/gondola.mp4`, 4.5 s muted loop, 156 kB; it downloads only when it nears the screen, plays only while visible, and stays a still poster under "Pause motion" or reduced motion); (b) the six App Store screenshots in a sideways strip (`assets/img/shots/*.webp`, 520 px, lazy-loaded; they carry their own captions, so the `alt` text repeats them); (c) the 30-second app preview (`assets/video/preview.mp4`, 1.2 MB, `preload="none"`, only loaded when played); (d) one line: free to play with a few ads, one small purchase removes them (no price, per Guideline 2.3.7). Then the footer: privacy policy, contact, © 2026 Linda Storvall and Filip Trönnberg.
 
 No chapters, no boards to play, no clip viewer, no feature list. Keep it that way: if something is added, something else goes.
 
