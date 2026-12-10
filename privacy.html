@@ -44,7 +44,6 @@
     <li><a href="#scores">Anonymous score statistics</a></li>
     <li><a href="#game-center">Game Center</a></li>
     <li><a href="#reminders">The daily reminder</a></li>
-    <li><a href="#bug-reports">Bug reports (development builds only)</a></li>
     <li><a href="#crash-reports">Crash reports</a></li>
     <li><a href="#legal-bases">Legal bases</a></li>
     <li><a href="#retention">How long</a></li>
@@ -76,7 +75,6 @@
 <li><strong>Our score statistics service:</strong> the first time you solve a board, the board and a rough score, with nothing that identifies you. The game also reads the anonymous counts back. See <a href="#scores">Anonymous score statistics</a>.</li>
 <li><strong>Apple:</strong> Game Center (leaderboards and achievements), if you are signed in; the copy of your progress in your iCloud; and the Remove Ads purchase if you buy it. See <a href="#game-center">Game Center</a> and <a href="#purchases">purchases</a>. The game may also ask iOS to show Apple's own rating prompt; what you answer there goes to Apple, not to us.</li>
 <li><strong>Where you choose to share:</strong> if you tap Share after a solve, iOS opens its share sheet with a picture and a line of text about your result. They go only to the app or person you pick there.</li>
-<li><strong>Our bug-report backend:</strong> only from development builds that we install by hand on our own and a few testers’ phones, and only when a report is sent. The game you get from the App Store has no bug reporter. See <a href="#bug-reports">Bug reports</a>.</li>
 </ul>
 <p>Nothing else. The only third-party code in the game that sends data anywhere is Google's: the Mobile Ads SDK and the User Messaging Platform SDK (the consent message). There is no other analytics or tracking SDK.</p>
 <p>The links in the game's Settings (Help &amp; contact, Privacy policy, Rate) open this website or the App Store in your browser. This website is hosted on GitHub Pages; like any web host, GitHub receives your IP address when you open a page, under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub's privacy statement</a>. The site itself sets no cookies and has no analytics.</p>
@@ -129,15 +127,6 @@
 <h2 id="reminders">The daily reminder</h2>
 <p>After you have played a couple of times, the game asks once, through the iOS notification prompt, whether it may remind you; you can also switch the reminder on or off in the game's Settings. If it is on and you allow notifications, the game reminds you about the Daily Colour at the time you choose, and nudges you to keep your streak. These are <strong>local notifications</strong>: the game schedules them on your phone for the next seven days and rebuilds the schedule when you open it. Nothing about them is sent to us or to anyone else, and there is no push notification server. Turn the reminder off in the game's Settings or in iOS Settings → Notifications → Tona’s Stones.</p>
 
-<h2 id="bug-reports">Bug reports (development builds only)</h2>
-<p>The game you get from the App Store has no bug reporter and sends no bug reports. Only development builds, which we install by hand on our own and a few testers’ phones, have one. There, the volume buttons or Settings → Report an issue open a report form, and shaking the phone opens the list of reports. If, and only if, the tester presses send, this goes to our bug-report backend (a database, file storage and server function hosted by Supabase, in the EU):</p>
-<ul>
-<li>what you write (the description and any later comments), whether it is a bug or an idea, and the name you pick as reporter;</li>
-<li>a screenshot of the game screen at that moment, with anything you drew on it;</li>
-<li>technical context: app version and build number, device model and iOS version, and where you were in the game (board, mode, number of moves, par, game phase, tile finish and player level).</li>
-</ul>
-<p>It is used only to find and fix the problem. The testers and we can read the reports and their comments in that list. A report can also be kept on the phone and sent later; nothing is sent until the tester says so. Do not write personal information in a report.</p>
-
 <h2 id="crash-reports">Crash reports</h2>
 <p>The game sends no crash reports of its own. If you have turned on "Share With App Developers" in iOS Settings → Privacy &amp; Security → Analytics &amp; Improvements, Apple may pass anonymous crash logs to us under Apple's terms. You can turn that off there.</p>
 
@@ -145,7 +134,7 @@
 <ul>
 <li><strong>Consent</strong> (Article 6(1)(a)): personalised ads, ad measurement that needs consent, the advertising identifier, and the reminder notifications you allow in iOS. You can withdraw it any time as described above, without losing anything in the game.</li>
 <li><strong>Contract</strong> (Article 6(1)(b)): delivering Remove Ads once you have bought it, and remembering on your phone that you own it.</li>
-<li><strong>Legitimate interest</strong> (Article 6(1)(f)): showing non-personalised ads to keep the game free, including the IP address and device information Google needs to deliver an ad and stop fraud; asking Google whether a consent message is required where you are; the anonymous score statistics, including the brief use of your IP address to limit abuse; and bug reports from development builds, to fix the game. You can object (see your rights).</li>
+<li><strong>Legitimate interest</strong> (Article 6(1)(f)): showing non-personalised ads to keep the game free, including the IP address and device information Google needs to deliver an ad and stop fraud; asking Google whether a consent message is required where you are; the anonymous score statistics, including the brief use of your IP address to limit abuse. You can object (see your rights).</li>
 </ul>
 
 <h2 id="retention">How long</h2>
@@ -155,12 +144,11 @@
 <li><strong>Ad data at Google:</strong> as set out in Google's policies; we do not hold it.</li>
 <li><strong>Purchases:</strong> Apple keeps the record of your purchase under its own terms; we hold no copy.</li>
 <li><strong>Score statistics:</strong> the counts are anonymous and kept for as long as the board exists. The random code of each request is deleted after about 60 days. The IP address used to limit abuse is held in memory for at most an hour. There is nothing to link any of it back to you.</li>
-<li><strong>Bug reports:</strong> while the issue is being handled, and deleted at the latest 12 months after the report is closed. Ask and we delete yours sooner.</li>
 </ul>
 
 <h2 id="your-rights">Your rights</h2>
 <ul>
-<li><strong>Access, correction and deletion:</strong> ask us at the address below. Most of your data never reaches us: what is on your phone, you delete by deleting the game, and the copy in iCloud you remove in iOS Settings (see <a href="#retention">How long</a>). For bug reports you sent, we can find and delete them if you tell us roughly when and what you wrote. Score statistics cannot be traced to you, so they cannot be looked up or removed individually.</li>
+<li><strong>Access, correction and deletion:</strong> ask us at the address below. Most of your data never reaches us: what is on your phone, you delete by deleting the game, and the copy in iCloud you remove in iOS Settings (see <a href="#retention">How long</a>). Score statistics cannot be traced to you, so they cannot be looked up or removed individually.</li>
 <li><strong>Withdraw consent:</strong> Privacy options in the game's Settings for Google's consent message, and iOS Settings → Privacy &amp; Security → Tracking for the advertising identifier.</li>
 <li><strong>Object</strong> to processing based on legitimate interest, and ask for restriction or a copy of your data (portability).</li>
 <li><strong>Ad data:</strong> we cannot identify you in Google's ad data. Google's own tools at <a href="https://myadcenter.google.com" rel="noopener">myadcenter.google.com</a> and the settings above are the way to control it.</li>
@@ -168,10 +156,10 @@
 </ul>
 
 <h2 id="children">Children</h2>
-<p>Tona’s Stones is a game for a general audience. It is rated 4+ on the App Store because its content is suitable for all ages, but it is not directed at children under 13 and is not in the App Store's Kids category. Ads are not shown or targeted differently for children, and we do not knowingly collect personal data from children. If you believe a child has sent us something, such as a bug report, contact us and we will delete it.</p>
+<p>Tona’s Stones is a game for a general audience. It is rated 4+ on the App Store because its content is suitable for all ages, but it is not directed at children under 13 and is not in the App Store's Kids category. Ads are not shown or targeted differently for children, and we do not knowingly collect personal data from children. If you believe a child has sent us something, contact us and we will delete it.</p>
 
 <h2 id="transfers">Transfers outside the EU</h2>
-<p>Google may process ad data in the USA and elsewhere; Google relies on the EU–US Data Privacy Framework and the EU's standard contractual clauses. Supabase, which hosts the score statistics and the development-build bug reports on servers in the EU, processes them for us under a data processing agreement, with the EU's standard contractual clauses for any case where data leaves the EU. Apple handles Game Center, iCloud and in-app purchases under its own terms.</p>
+<p>Google may process ad data in the USA and elsewhere; Google relies on the EU–US Data Privacy Framework and the EU's standard contractual clauses. Supabase, which hosts the score statistics on servers in the EU, processes them for us under a data processing agreement, with the EU's standard contractual clauses for any case where data leaves the EU. Apple handles Game Center, iCloud and in-app purchases under its own terms.</p>
 
 <h2 id="changes">Changes</h2>
 <p>If the game starts doing something new with data, this policy is updated first and the date at the top changes. If a change matters to you, we will say so in the game or in the update notes before it applies.</p>
