@@ -27,7 +27,7 @@
 <div class="page-head">
   <div class="page-tona" aria-hidden="true"><!--gen:pedestal--><svg class="iso" viewBox="-110 -34 220 176" aria-hidden="true" focusable="false"><g class="stone "><polygon class="fl" points="-27.7,92.0 0.0,108.0 0.0,136.0 -27.7,120.0"/><polygon class="fr" points="27.7,92.0 0.0,108.0 0.0,136.0 27.7,120.0"/><polygon class="ft" points="0.0,76.0 27.7,92.0 0.0,108.0 -27.7,92.0"/></g><g class="stone "><polygon class="fl" points="-62.4,60.0 0.0,96.0 0.0,128.0 -62.4,92.0"/><polygon class="fr" points="62.4,60.0 0.0,96.0 0.0,128.0 62.4,92.0"/><polygon class="ft" points="0.0,24.0 62.4,60.0 0.0,96.0 -62.4,60.0"/></g><g class="stone "><polygon class="fl" points="-103.9,32.0 0.0,92.0 0.0,120.0 -103.9,60.0"/><polygon class="fr" points="103.9,32.0 0.0,92.0 0.0,120.0 103.9,60.0"/><polygon class="ft" points="0.0,-28.0 103.9,32.0 0.0,92.0 -103.9,32.0"/></g></svg><!--/gen:pedestal--><img src="assets/img/tona.webp" width="300" height="402" alt=""></div>
   <h1>Privacy policy</h1>
-  <p class="date">Effective from 4 December 2026.</p>
+  <p class="date">Effective from 10 December 2026.</p>
 </div>
 <div class="paper">
 <p class="tldr">The short version: your game is saved on your phone, with a copy in your own iCloud. Apple handles Game Center and the one optional purchase, Remove Ads. Google shows the ads, unless you buy Remove Ads. We have no accounts and we sell nothing about you. The only thing that reaches a server of ours is an anonymous score count: which board you solved and a rough score. The daily reminders are scheduled on your phone and never touch a server.</p>
@@ -44,7 +44,7 @@
     <li><a href="#scores">Anonymous score statistics</a></li>
     <li><a href="#game-center">Game Center</a></li>
     <li><a href="#reminders">The daily reminder</a></li>
-    <li><a href="#bug-reports">Bug reports (beta builds only)</a></li>
+    <li><a href="#bug-reports">Bug reports (development builds only)</a></li>
     <li><a href="#crash-reports">Crash reports</a></li>
     <li><a href="#legal-bases">Legal bases</a></li>
     <li><a href="#retention">How long</a></li>
@@ -72,7 +72,7 @@
 <li><strong>Google (AdMob):</strong> what is needed to show ads. See <a href="#advertising">Advertising</a>.</li>
 <li><strong>Our score statistics service:</strong> the first time you solve a board, the board and a rough score, with nothing that identifies you. See <a href="#scores">Anonymous score statistics</a>.</li>
 <li><strong>Apple:</strong> Game Center (leaderboards and achievements), if you are signed in, and the Remove Ads purchase if you buy it. See <a href="#game-center">Game Center</a> and <a href="#purchases">purchases</a>.</li>
-<li><strong>Our bug-report backend:</strong> only from beta builds (TestFlight), and only when you send a report yourself. App Store builds have no bug reporter. See <a href="#bug-reports">Bug reports</a>.</li>
+<li><strong>Our bug-report backend:</strong> only from development builds that we install by hand on our own and a few testers’ phones, and only when a report is sent. The game you get from the App Store has no bug reporter. See <a href="#bug-reports">Bug reports</a>.</li>
 </ul>
 <p>Nothing else. There is no analytics or tracking SDK in the game apart from Google's advertising SDK.</p>
 
@@ -120,8 +120,8 @@
 <h2 id="reminders">The daily reminder</h2>
 <p>If you switch it on, and allow notifications when iOS asks, the game reminds you about the Daily Colour at the time you choose, and nudges you to keep your streak. These are <strong>local notifications</strong>: the game schedules them on your phone for the next seven days and rebuilds the schedule when you open it. Nothing about them is sent to us or to anyone else, and there is no push notification server. Turn the reminder off in the game's Settings or in iOS Settings → Notifications → Tona’s Stones.</p>
 
-<h2 id="bug-reports">Bug reports (beta builds only)</h2>
-<p>Beta versions of the game, installed through TestFlight, have a built-in bug reporter. App Store versions do not: the game checks with Apple which kind of installation it is and switches the reporter off. Installs made by App Review during the review of the game count as beta builds. In a beta, shaking the phone, or Settings → Report an issue, opens a report form. If, and only if, you press send, this goes to our bug-report backend (a database and server function hosted by Supabase):</p>
+<h2 id="bug-reports">Bug reports (development builds only)</h2>
+<p>The game you get from the App Store has no bug reporter and sends no bug reports. Only development builds, which we install by hand on our own and a few testers’ phones, have one. There, shaking the phone, or Settings → Report an issue, opens a report form. If, and only if, the tester presses send, this goes to our bug-report backend (a database and server function hosted by Supabase):</p>
 <ul>
 <li>what you write (title, description, comments) and the name you pick as reporter;</li>
 <li>a screenshot of the game screen at that moment, with anything you drew on it;</li>
@@ -136,7 +136,7 @@
 <ul>
 <li><strong>Consent</strong> (Article 6(1)(a)): personalised ads, ad measurement that needs consent, the advertising identifier, and the reminder notifications you allow in iOS. You can withdraw it any time as described above, without losing anything in the game.</li>
 <li><strong>Contract</strong> (Article 6(1)(b)): delivering Remove Ads once you have bought it, and remembering on your phone that you own it.</li>
-<li><strong>Legitimate interest</strong> (Article 6(1)(f)): showing non-personalised ads to keep the game free, including the IP address and device information Google needs to deliver an ad and stop fraud; the anonymous score statistics; and bug reports from beta builds, to fix the game. You can object (see your rights).</li>
+<li><strong>Legitimate interest</strong> (Article 6(1)(f)): showing non-personalised ads to keep the game free, including the IP address and device information Google needs to deliver an ad and stop fraud; the anonymous score statistics; and bug reports from development builds, to fix the game. You can object (see your rights).</li>
 </ul>
 
 <h2 id="retention">How long</h2>
@@ -161,7 +161,7 @@
 <p>Tona’s Stones is not directed at children under 13. Ads are not shown or targeted differently for children, and we do not knowingly collect personal data from children. If you believe a child has sent us something, such as a bug report, contact us and we will delete it.</p>
 
 <h2 id="transfers">Transfers outside the EU</h2>
-<p>Google may process ad data in the USA and elsewhere; Google relies on the EU–US Data Privacy Framework and the EU's standard contractual clauses. Supabase, which hosts the score statistics and the beta bug reports, processes them for us under a data processing agreement and the EU's standard contractual clauses where data leaves the EU. Apple handles Game Center, iCloud and in-app purchases under its own terms.</p>
+<p>Google may process ad data in the USA and elsewhere; Google relies on the EU–US Data Privacy Framework and the EU's standard contractual clauses. Supabase, which hosts the score statistics and the development-build bug reports, processes them for us under a data processing agreement and the EU's standard contractual clauses where data leaves the EU. Apple handles Game Center, iCloud and in-app purchases under its own terms.</p>
 
 <h2 id="changes">Changes</h2>
 <p>If the game starts doing something new with data, this policy is updated first and the date at the top changes. If a change matters to you, we will say so in the game or in the update notes before it applies.</p>
