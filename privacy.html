@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Privacy policy – Tona’s Stones</title>
-<meta name="description" content="What Tona’s Stones, the colour puzzle for iPhone by Linda Storvall and Filip Trönnberg, stores, what it sends and to whom: Apple (Game Center and the optional Remove Ads purchase), Google AdMob for ads, an anonymous score count, and nothing else.">
+<meta name="description" content="What Tona’s Stones, the colour puzzle for iPhone by Linda Storvall and Filip Trönnberg, stores, what it sends and to whom: Apple (Game Center and the optional Remove Ads purchase), Google AdMob for ads, an anonymous score count, the daily reminder, and nothing else.">
 <meta name="theme-color" content="#fbd3bf">
 <link rel="canonical" href="https://ftronnbe.github.io/tonas-stones-public-web/privacy.html">
 <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
@@ -27,10 +27,10 @@
 <div class="page-head">
   <div class="page-tona" aria-hidden="true"><!--gen:pedestal--><svg class="iso" viewBox="-110 -34 220 176" aria-hidden="true" focusable="false"><g class="stone "><polygon class="fl" points="-27.7,92.0 0.0,108.0 0.0,136.0 -27.7,120.0"/><polygon class="fr" points="27.7,92.0 0.0,108.0 0.0,136.0 27.7,120.0"/><polygon class="ft" points="0.0,76.0 27.7,92.0 0.0,108.0 -27.7,92.0"/></g><g class="stone "><polygon class="fl" points="-62.4,60.0 0.0,96.0 0.0,128.0 -62.4,92.0"/><polygon class="fr" points="62.4,60.0 0.0,96.0 0.0,128.0 62.4,92.0"/><polygon class="ft" points="0.0,24.0 62.4,60.0 0.0,96.0 -62.4,60.0"/></g><g class="stone "><polygon class="fl" points="-103.9,32.0 0.0,92.0 0.0,120.0 -103.9,60.0"/><polygon class="fr" points="103.9,32.0 0.0,92.0 0.0,120.0 103.9,60.0"/><polygon class="ft" points="0.0,-28.0 103.9,32.0 0.0,92.0 -103.9,32.0"/></g></svg><!--/gen:pedestal--><img src="assets/img/tona.webp" width="300" height="402" alt=""></div>
   <h1>Privacy policy</h1>
-  <p class="date">Effective from 10 December 2026.</p>
+  <p class="date">Effective from 12 December 2026.</p>
 </div>
 <div class="paper">
-<p class="tldr">The short version: your game is saved on your phone, with a copy in your own iCloud. Apple handles Game Center and the one optional purchase, Remove Ads. Google shows the ads, unless you buy Remove Ads. We have no accounts and we sell nothing about you. The only thing the App Store version of the game sends to our server, hosted in the EU, is an anonymous score count: which board you solved and a rough score. It is used only to show you how your solve compares with other players, such as the “better than 70% of players” line and the score graph. The daily reminders are scheduled on your phone and never touch a server.</p>
+<p class="tldr">The short version: your game is saved on your phone, with a copy in your own iCloud. Apple handles Game Center and the one optional purchase, Remove Ads. Google shows the ads, unless you buy Remove Ads. We have no accounts and we sell nothing about you. The App Store version of the game sends our server, hosted in the EU, two things. One is an anonymous score count: which board you solved and a rough score, used only to show you how your solve compares with other players, such as the “better than 70% of players” line and the score graph. The other, from version 1.2 and only while the daily reminder is on, is what is needed to send you that reminder, such as your phone’s push token and the time you usually play. Before version 1.2 the reminders are scheduled on your phone and never touch a server.</p>
 <p>Tona’s Stones is a game for iPhone (it also runs on iPad). This policy says what the game stores, what it sends, to whom and why, and what you can do about it.</p>
 
 <nav class="toc" aria-label="Contents">
@@ -73,7 +73,8 @@
 <ul>
 <li><strong>Google (AdMob and its consent service):</strong> what is needed to ask for your consent where required and to show ads. See <a href="#advertising">Advertising</a>.</li>
 <li><strong>Our score statistics service:</strong> the first time you solve a board, the board and a rough score, with nothing that identifies you. The game also reads the anonymous counts back. See <a href="#scores">Anonymous score statistics</a>.</li>
-<li><strong>Apple:</strong> Game Center (leaderboards and achievements), if you are signed in; the copy of your progress in your iCloud; and the Remove Ads purchase if you buy it. See <a href="#game-center">Game Center</a> and <a href="#purchases">purchases</a>. The game may also ask iOS to show Apple's own rating prompt; what you answer there goes to Apple, not to us.</li>
+<li><strong>Our reminder service (from version 1.2):</strong> while the daily reminder is on, your phone’s push token and a few details about when to remind you. See <a href="#reminders">The daily reminder</a>.</li>
+<li><strong>Apple:</strong> delivery of the reminder notifications; Game Center (leaderboards and achievements), if you are signed in; the copy of your progress in your iCloud; and the Remove Ads purchase if you buy it. See <a href="#game-center">Game Center</a> and <a href="#purchases">purchases</a>. The game may also ask iOS to show Apple's own rating prompt; what you answer there goes to Apple, not to us.</li>
 <li><strong>Where you choose to share:</strong> if you tap Share after a solve, iOS opens its share sheet with a picture and a line of text about your result. They go only to the app or person you pick there.</li>
 </ul>
 <p>Nothing else. The only third-party code in the game that sends data anywhere is Google's: the Mobile Ads SDK and the User Messaging Platform SDK (the consent message). There is no other analytics or tracking SDK.</p>
@@ -125,7 +126,20 @@
 <p>When the game starts, it asks iOS whether you are signed in to Game Center; if you are not, iOS may offer to sign you in. If you are signed in, the game reports to Apple your totals for three leaderboards (boards solved, perfect solves and your day streak) and your progress towards the game's achievements. Others may see your Game Center nickname, scores and achievements there, according to your Game Center settings. This is handled by Apple under <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple's privacy policy</a>; we only see the leaderboards like any player, and the game does not store or send your Game Center name anywhere else. If you are not signed in, the game sends nothing to Game Center.</p>
 
 <h2 id="reminders">The daily reminder</h2>
-<p>After you have played a couple of times, the game asks once, through the iOS notification prompt, whether it may remind you; you can also switch the reminder on or off in the game's Settings. If it is on and you allow notifications, the game reminds you about the Daily Colour at the time you choose, and nudges you to keep your streak. These are <strong>local notifications</strong>: the game schedules them on your phone for the next seven days and rebuilds the schedule when you open it. Nothing about them is sent to us or to anyone else, and there is no push notification server. Turn the reminder off in the game's Settings or in iOS Settings → Notifications → Tona’s Stones.</p>
+<p>After you have played a couple of times, the game asks once, through the iOS notification prompt, whether it may remind you; you can also switch the reminder on or off in the game's Settings. If it is on and you allow notifications, the game reminds you about the Daily Colour and nudges you to keep your streak, around the time of day you last started playing. Turn the reminder off in the game’s Settings or in iOS Settings → Notifications → Tona’s Stones.</p>
+<h3>From version 1.2: push notifications</h3>
+<p>Our server sends the reminder through Apple’s push notification service. To do that, while the reminder is on, the game sends our reminder service:</p>
+<ul>
+<li>your phone’s <strong>push token</strong>, a random-looking code Apple gives the game on your phone, which is the address the notification is sent to;</li>
+<li>your time zone, and the time of day you last started playing;</li>
+<li>your day streak, the date it runs up to, and the date of your last Daily Colour;</li>
+<li>which kind of build the game is (App Store or a test build).</li>
+</ul>
+<p>The service also keeps when you last opened the game and when it last sent you a reminder. There is no name, account or advertising identifier in it, we do not connect it to the score statistics or to anything else, and it is not used for advertising or tracking. You get at most one reminder a day during the week after you last played, then one a week for three more weeks, and then none until you open the game again.</p>
+<p>Turning the reminder off, in the game or in iOS Settings, removes the record from our server the next time the game is opened with a connection. It is also removed when Apple reports that the token no longer works, and in any case 90 days after you last opened the game.</p>
+<p>Like the score service, the reminder service sees your IP address, uses it only in memory for up to an hour to limit requests, and never stores it with your record.</p>
+<h3>Before version 1.2</h3>
+<p>The reminders are <strong>local notifications</strong>: the game schedules them on your phone for the next seven days and rebuilds the schedule when you open it. Nothing about them is sent to us or to anyone else. Version 1.2 also does this until our server has accepted your phone, for example if you are offline.</p>
 
 <h2 id="crash-reports">Crash reports</h2>
 <p>The game sends no crash reports of its own. If you have turned on "Share With App Developers" in iOS Settings → Privacy &amp; Security → Analytics &amp; Improvements, Apple may pass anonymous crash logs to us under Apple's terms. You can turn that off there.</p>
@@ -134,7 +148,7 @@
 <ul>
 <li><strong>Consent</strong> (Article 6(1)(a)): personalised ads, ad measurement that needs consent, the advertising identifier, and the reminder notifications you allow in iOS. You can withdraw it any time as described above, without losing anything in the game.</li>
 <li><strong>Contract</strong> (Article 6(1)(b)): delivering Remove Ads once you have bought it, and remembering on your phone that you own it.</li>
-<li><strong>Legitimate interest</strong> (Article 6(1)(f)): showing non-personalised ads to keep the game free, including the IP address and device information Google needs to deliver an ad and stop fraud; asking Google whether a consent message is required where you are; the anonymous score statistics, including the brief use of your IP address to limit abuse. You can object (see your rights).</li>
+<li><strong>Legitimate interest</strong> (Article 6(1)(f)): showing non-personalised ads to keep the game free, including the IP address and device information Google needs to deliver an ad and stop fraud; asking Google whether a consent message is required where you are; the anonymous score statistics, and the brief use of your IP address to limit abuse of the score and reminder services. You can object (see your rights).</li>
 </ul>
 
 <h2 id="retention">How long</h2>
@@ -144,11 +158,12 @@
 <li><strong>Ad data at Google:</strong> as set out in Google's policies; we do not hold it.</li>
 <li><strong>Purchases:</strong> Apple keeps the record of your purchase under its own terms; we hold no copy.</li>
 <li><strong>Score statistics:</strong> the counts are anonymous and kept for as long as the board exists. The random code of each request is deleted after about 60 days. The IP address used to limit abuse is held in memory for at most an hour. There is nothing to link any of it back to you.</li>
+<li><strong>Reminder details (from version 1.2):</strong> until you turn the reminder off, the token stops working, or 90 days have passed since you last opened the game, as described under <a href="#reminders">The daily reminder</a>.</li>
 </ul>
 
 <h2 id="your-rights">Your rights</h2>
 <ul>
-<li><strong>Access, correction and deletion:</strong> ask us at the address below. Most of your data never reaches us: what is on your phone, you delete by deleting the game, and the copy in iCloud you remove in iOS Settings (see <a href="#retention">How long</a>). Score statistics cannot be traced to you, so they cannot be looked up or removed individually.</li>
+<li><strong>Access, correction and deletion:</strong> ask us at the address below. Most of your data never reaches us: what is on your phone, you delete by deleting the game, and the copy in iCloud you remove in iOS Settings (see <a href="#retention">How long</a>). Score statistics cannot be traced to you, so they cannot be looked up or removed individually. The reminder details are removed by turning the daily reminder off.</li>
 <li><strong>Withdraw consent:</strong> Privacy options in the game's Settings for Google's consent message, and iOS Settings → Privacy &amp; Security → Tracking for the advertising identifier.</li>
 <li><strong>Object</strong> to processing based on legitimate interest, and ask for restriction or a copy of your data (portability).</li>
 <li><strong>Ad data:</strong> we cannot identify you in Google's ad data. Google's own tools at <a href="https://myadcenter.google.com" rel="noopener">myadcenter.google.com</a> and the settings above are the way to control it.</li>
@@ -159,7 +174,7 @@
 <p>Tona’s Stones is a game for a general audience. It is rated 4+ on the App Store because its content is suitable for all ages, but it is not directed at children under 13 and is not in the App Store's Kids category. Ads are not shown or targeted differently for children, and we do not knowingly collect personal data from children. If you believe a child has sent us something, contact us and we will delete it.</p>
 
 <h2 id="transfers">Transfers outside the EU</h2>
-<p>Google may process ad data in the USA and elsewhere; Google relies on the EU–US Data Privacy Framework and the EU's standard contractual clauses. Supabase, which hosts the score statistics on servers in the EU, processes them for us under a data processing agreement, with the EU's standard contractual clauses for any case where data leaves the EU. Apple handles Game Center, iCloud and in-app purchases under its own terms.</p>
+<p>Google may process ad data in the USA and elsewhere; Google relies on the EU–US Data Privacy Framework and the EU's standard contractual clauses. Supabase, which hosts the score statistics and the reminder service on servers in the EU, processes them for us under a data processing agreement, with the EU's standard contractual clauses for any case where data leaves the EU. Apple handles Game Center, iCloud, push notifications and in-app purchases under its own terms.</p>
 
 <h2 id="changes">Changes</h2>
 <p>If the game starts doing something new with data, this policy is updated first and the date at the top changes. If a change matters to you, we will say so in the game or in the update notes before it applies.</p>
