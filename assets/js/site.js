@@ -1,5 +1,5 @@
 /* Tona's Stones: the start page's script. Progressive enhancement only: without it, everything still reads (stills instead of films).
-   - parallax: every .par moves by data-depth as it passes the screen (transform only, one rAF per scroll, nothing off screen is touched)
+   - parallax fallback: every .par moves by data-depth as it passes the screen (only where CSS scroll timelines are missing)
    - the hero film plays only while on screen; a button pauses it; under reduced motion it stays a still until asked
    - the preview plays muted while on screen, with a Sound on button; under reduced motion it gets the ordinary controls instead
    - .rv rises in when reached; a screenshot opens large in a <dialog> */
@@ -40,11 +40,14 @@
     }
   };
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
-  addEventListener('scroll', ask, { passive: true });
-  addEventListener('resize', () => requestAnimationFrame(measure));
-  addEventListener('load', measure);
-  calm.addEventListener?.('change', measure);
-  measure();
+  // browsers with scroll-driven animations do it in CSS, off the main thread (index.html: @supports animation-timeline)
+  if (!(window.CSS && CSS.supports && CSS.supports('animation-timeline: view()'))) {
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', () => requestAnimationFrame(measure));
+    addEventListener('load', measure);
+    calm.addEventListener?.('change', measure);
+    measure();
+  }
 
   /* ---------- the hero film ---------- */
   const film = $('#film'), ctl = $('#filmctl');

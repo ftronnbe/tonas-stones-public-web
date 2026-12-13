@@ -43,7 +43,16 @@ img,video{display:block;max-width:100%}
 .skip:focus{left:8px}
 .wrap{width:min(1120px,100% - 40px);margin:0 auto}
 .eyebrow{font:600 .74rem/1.2 var(--sans);letter-spacing:.32em;text-transform:uppercase}
-.par{will-change:transform}
+.par{will-change:transform;--k:1}
+@media (max-width:699px){.par{--k:.65}}
+/* parallax: on browsers with scroll-driven animations (Safari 26+, Chrome 115+) it runs off the main thread;
+   elsewhere assets/js/site.js does the same sums. y = (distance of the element's centre from the screen's middle) x depth */
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  .par{animation:par linear both;animation-timeline:view()}
+  .hero .par{animation-name:par-top;animation-timeline:scroll(root);animation-range:0 100vh}
+}}
+@keyframes par{from{transform:translate3d(0,calc((50vh + 50%) * var(--d) * var(--k) * -1),0)}to{transform:translate3d(0,calc((50vh + 50%) * var(--d) * var(--k)),0)}}
+@keyframes par-top{from{transform:none}to{transform:translate3d(0,calc(100vh * var(--d) * var(--k)),0)}}
 
 /* ----- Hero: the App Store header film (Tona's gondola passes, slows and waves), then the name ----- */
 .hero{position:relative;isolation:isolate;background:var(--lilac);padding-bottom:clamp(48px,9vh,100px)}
@@ -63,11 +72,11 @@ h1 em,h2 em{font-style:italic}
 .badge:hover{transform:translateY(-2px) scale(1.04);filter:drop-shadow(0 10px 14px rgba(43,33,64,.3))}
 .hint{display:block;margin-top:.85rem;font-size:.88rem}
 /* a small pause for the looping film (it moves for more than five seconds) */
-.filmctl{position:absolute;z-index:3;right:calc(env(safe-area-inset-right) + 14px);top:calc(env(safe-area-inset-top) + 14px);width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,246,240,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.filmctl{position:absolute;z-index:3;right:calc(env(safe-area-inset-right) + 14px);top:calc(env(safe-area-inset-top) + 14px);width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,246,240,.78);color:var(--ink);cursor:pointer;display:grid;place-items:center}
 .filmctl i{width:10px;height:12px;border-left:3px solid;border-right:3px solid}
 .filmctl[aria-pressed=true] i{width:0;height:0;border:7px solid transparent;border-left:11px solid;border-right:0;margin-left:5px}
 @media (max-aspect-ratio:1/1){
-  .film{height:auto;aspect-ratio:720/846;max-height:66svh;min-height:0}
+  .film{width:100%;height:min(100vw * 846 / 720,66svh);aspect-ratio:auto;min-height:0}
   .film .layer{background-image:url(assets/media/hero-tall.webp)}
   .title{margin-top:-12vw}
 }
@@ -94,7 +103,7 @@ h2{font:400 clamp(2.1rem,1.3rem + 3.2vw,3.8rem)/1.04 var(--serif);letter-spacing
 .facts li{padding:.45em 1em;border-radius:999px;background:rgba(255,250,246,.6);font:600 .82rem var(--sans)}
 .phone{position:relative;width:min(290px,72vw);margin:0 auto;padding:10px;border-radius:50px;background:linear-gradient(145deg,#41365a,#18121f 60%);box-shadow:var(--shadow),inset 0 0 0 1.5px rgba(255,255,255,.2)}
 .phone video{width:100%;height:auto;aspect-ratio:600/1300;border-radius:41px;background:#cfe4e6;object-fit:cover}
-.sound{position:absolute;left:50%;bottom:24px;translate:-50% 0;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:rgba(255,250,246,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ink);font:600 .85rem var(--sans);cursor:pointer;white-space:nowrap;box-shadow:0 8px 20px -10px rgba(43,33,64,.5)}
+.sound{position:absolute;left:50%;bottom:24px;translate:-50% 0;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:rgba(255,250,246,.9);color:var(--ink);font:600 .85rem var(--sans);cursor:pointer;white-space:nowrap;box-shadow:0 8px 20px -10px rgba(43,33,64,.5)}
 .sound svg{width:18px;height:18px}
 .sound .w{display:none}.sound[aria-pressed=true] .w{display:inline}.sound[aria-pressed=true] .x{display:none}
 @media (min-width:860px){
@@ -142,7 +151,7 @@ html.rise .rv.in{opacity:1;translate:none}
 @media print{.stones,.filmctl,.sound{display:none}body{background:#fff}}
 </style>
 <script>document.documentElement.className = 'js';</script>
-<script src="assets/js/site.js?v=6" defer></script>
+<script src="assets/js/site.js?v=7" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -150,22 +159,24 @@ html.rise .rv.in{opacity:1;translate:none}
 <main id="main">
 <section class="hero" aria-labelledby="name">
   <div class="film" aria-hidden="true">
-    <div class="layer par" data-depth=".4">
+    <div class="layer par" style="--d:.4" data-depth=".4">
       <!-- the App Store header film, 8 s, loops seamlessly; portrait screens get the middle of it -->
       <video id="film" muted loop playsinline preload="auto" disablepictureinpicture>
+        <source src="assets/media/hero-tall.hevc.mp4" type='video/mp4; codecs="hvc1"' media="(max-aspect-ratio: 1/1)">
         <source src="assets/media/hero-tall.mp4" type="video/mp4" media="(max-aspect-ratio: 1/1)">
+        <source src="assets/media/hero-wide.hevc.mp4" type='video/mp4; codecs="hvc1"'>
         <source src="assets/media/hero-wide.mp4" type="video/mp4">
       </video>
     </div>
   </div>
   <button type="button" class="filmctl" id="filmctl" aria-pressed="false" aria-label="Pause the film" hidden><i aria-hidden="true"></i></button>
   <div class="stones" aria-hidden="true">
-    <i class="stone dot par" style="--c:#fb8371;--s:44px;left:5%;top:72%" data-depth="-.35"></i>
-    <i class="stone par" style="--c:#be7caa;--s:26px;left:17%;top:92%" data-depth="-.6"></i>
-    <i class="stone par" style="--c:#7fc7c9;--s:32px;right:10%;top:76%" data-depth="-.45"></i>
-    <i class="stone dot par" style="--c:#846cd4;--s:50px;right:4%;top:95%" data-depth="-.75"></i>
+    <i class="stone dot par" style="--d:-.35;--c:#fb8371;--s:44px;left:5%;top:72%" data-depth="-.35"></i>
+    <i class="stone par" style="--d:-.6;--c:#be7caa;--s:26px;left:17%;top:92%" data-depth="-.6"></i>
+    <i class="stone par" style="--d:-.45;--c:#7fc7c9;--s:32px;right:10%;top:76%" data-depth="-.45"></i>
+    <i class="stone dot par" style="--d:-.75;--c:#846cd4;--s:50px;right:4%;top:95%" data-depth="-.75"></i>
   </div>
-  <div class="title par" data-depth="-.1">
+  <div class="title par" style="--d:-.1" data-depth="-.1">
     <h1 id="name">Tona’s <em>Stones</em></h1>
     <p class="tagline">a quiet game of colour</p>
     <a class="badge" href="https://apps.apple.com/se/app/tonas-stones-colour-puzzle/id6842963432"><img src="assets/img/app-store-badge.svg" width="168" height="56" alt="Download on the App Store"></a>
@@ -176,10 +187,10 @@ html.rise .rv.in{opacity:1;translate:none}
 <!-- The game's own words (Story.introLines in the app; source of truth: Colore docs/tona-rhymes.md) beside the App Store preview -->
 <section class="look" aria-labelledby="look-h">
   <div class="stones" aria-hidden="true">
-    <i class="stone par w" style="--c:#dd8190;--s:30px;left:4%;top:10%" data-depth=".35"></i>
-    <i class="stone dot par w" style="--c:#a175c1;--s:56px;right:5%;top:4%" data-depth=".6"></i>
-    <i class="stone par" style="--c:#f4b36b;--s:22px;left:46%;top:96%" data-depth=".25"></i>
-    <i class="stone par" style="--c:#6fa8dc;--s:38px;left:2%;top:80%" data-depth=".5"></i>
+    <i class="stone par w" style="--d:.35;--c:#dd8190;--s:30px;left:4%;top:10%" data-depth=".35"></i>
+    <i class="stone dot par w" style="--d:.6;--c:#a175c1;--s:56px;right:5%;top:4%" data-depth=".6"></i>
+    <i class="stone par" style="--d:.25;--c:#f4b36b;--s:22px;left:46%;top:96%" data-depth=".25"></i>
+    <i class="stone par" style="--d:.5;--c:#6fa8dc;--s:38px;left:2%;top:80%" data-depth=".5"></i>
   </div>
   <div class="wrap">
     <div class="words rv">
@@ -192,9 +203,10 @@ html.rise .rv.in{opacity:1;translate:none}
         <li>No timer, no rush</li><li>240 boards, 16 skies</li><li>3D boards</li><li>A new Daily Colour</li>
       </ul>
     </div>
-    <div class="par" data-depth="-.08">
+    <div class="par" style="--d:-.08" data-depth="-.08">
       <figure class="phone rv">
         <video id="preview" muted loop playsinline preload="none" poster="assets/media/preview.webp" width="600" height="1300" aria-label="The App Store preview: a board of tiles falls into place, Tona rides her gondola to a 3D cube, and the title appears over a sky with a whale and a rainbow.">
+          <source src="assets/media/preview.hevc.mp4" type='video/mp4; codecs="hvc1,mp4a.40.2"'>
           <source src="assets/media/preview.mp4" type="video/mp4">
         </video>
         <button type="button" class="sound" id="sound" aria-pressed="false" hidden>
@@ -213,29 +225,29 @@ html.rise .rv.in{opacity:1;translate:none}
     <h2 id="shots-h">Calm, colourful, <em>yours</em></h2>
   </header>
   <div class="cols">
-    <div class="col par" data-depth=".1">
+    <div class="col par" style="--d:.1" data-depth=".1">
       <button class="shot" type="button" data-full="assets/media/shot-hero.webp" aria-label="Show larger: Tona’s Stones"><img src="assets/media/shot-hero-400.webp" srcset="assets/media/shot-hero-400.webp 400w, assets/media/shot-hero.webp 720w" sizes="(min-width:820px) 280px, 50vw" width="400" height="869" loading="lazy" alt="Tona’s Stones. A quiet game of colour, and a very small keeper: Tona stands on a floating stone among stones built from cubes, a whale, a rainbow and a ring of blue cubes."></button>
       <button class="shot" type="button" data-full="assets/media/shot-lagoon.webp" aria-label="Show larger: find where each shade belongs"><img src="assets/media/shot-lagoon-400.webp" srcset="assets/media/shot-lagoon-400.webp 400w, assets/media/shot-lagoon.webp 720w" sizes="(min-width:820px) 280px, 50vw" width="400" height="869" loading="lazy" alt="Swap by swap: find where each shade belongs. A board in the Lagoon chapter, sea greens fading to ochre."></button>
     </div>
-    <div class="col par" data-depth="-.12">
+    <div class="col par" style="--d:-.12" data-depth="-.12">
       <button class="shot" type="button" data-full="assets/media/shot-swap.webp" aria-label="Show larger: every colour has a place"><img src="assets/media/shot-swap-400.webp" srcset="assets/media/shot-swap-400.webp 400w, assets/media/shot-swap.webp 720w" sizes="(min-width:820px) 280px, 50vw" width="400" height="869" loading="lazy" alt="Pick up, drop home: every colour has a place. A ring of tiles from orange to violet, with one tile lifted to swap while Tona dances."></button>
       <button class="shot" type="button" data-full="assets/media/shot-tray.webp" aria-label="Show larger: build the gradient from an empty board"><img src="assets/media/shot-tray-400.webp" srcset="assets/media/shot-tray-400.webp 400w, assets/media/shot-tray.webp 720w" sizes="(min-width:820px) 280px, 50vw" width="400" height="869" loading="lazy" alt="Tray boards: build the gradient from an empty board. Green tiles wait in a tray above a half-filled board."></button>
     </div>
-    <div class="col par" data-depth=".16">
+    <div class="col par" style="--d:.16" data-depth=".16">
       <button class="shot" type="button" data-full="assets/media/shot-harmony.webp" aria-label="Show larger: watch every gradient fall into place"><img src="assets/media/shot-harmony-400.webp" srcset="assets/media/shot-harmony-400.webp 400w, assets/media/shot-harmony.webp 720w" sizes="(min-width:820px) 280px, 50vw" width="400" height="869" loading="lazy" alt="No timer, no rush: watch every gradient fall into place. A solved board of pink to blue tiles marked Perfect, with Tona cheering."></button>
       <button class="shot" type="button" data-full="assets/media/shot-cube.webp" aria-label="Show larger: turn the puzzle in your hands"><img src="assets/media/shot-cube-400.webp" srcset="assets/media/shot-cube-400.webp 400w, assets/media/shot-cube.webp 720w" sizes="(min-width:820px) 280px, 50vw" width="400" height="869" loading="lazy" alt="3D boards: turn the puzzle in your hands. Coloured cubes float in the air with a tray of more cubes below."></button>
     </div>
-    <div class="col par" data-depth="-.07">
-      <button class="shot" type="button" data-full="assets/media/shot-gondola.webp" aria-label="Show larger: Tona takes the scenic route"><img src="assets/media/shot-gondola-400.webp" srcset="assets/media/shot-gondola-400.webp 400w, assets/media/shot-gondola.webp 720w" sizes="(min-width:820px) 280px, 50vw" width="400" height="869" loading="lazy" alt="Between boards: Tona takes the scenic route, riding a small gondola on a cable towards the next board."></button>
+    <div class="col par" style="--d:-.07" data-depth="-.07">
       <button class="shot" type="button" data-full="assets/media/shot-skies.webp" aria-label="Show larger: 240 boards, sixteen skies"><img src="assets/media/shot-skies-400.webp" srcset="assets/media/shot-skies-400.webp 400w, assets/media/shot-skies.webp 720w" sizes="(min-width:820px) 280px, 50vw" width="400" height="869" loading="lazy" alt="From dawn to halo: 240 boards, sixteen skies. The chapters screen, and a new Daily Colour every day, the same for everyone."></button>
+      <button class="shot" type="button" data-full="assets/media/shot-gondola.webp" aria-label="Show larger: Tona takes the scenic route"><img src="assets/media/shot-gondola-400.webp" srcset="assets/media/shot-gondola-400.webp 400w, assets/media/shot-gondola.webp 720w" sizes="(min-width:820px) 280px, 50vw" width="400" height="869" loading="lazy" alt="Between boards: Tona takes the scenic route, riding a small gondola on a cable towards the next board."></button>
     </div>
   </div>
 </section>
 
 <section class="get" aria-labelledby="get-h">
   <div class="stones" aria-hidden="true">
-    <i class="stone dot par" style="--c:#fb8371;--s:36px;left:9%;top:6%" data-depth=".3"></i>
-    <i class="stone par w" style="--c:#a175c1;--s:28px;right:14%;top:40%" data-depth=".5"></i>
+    <i class="stone dot par" style="--d:.3;--c:#fb8371;--s:36px;left:9%;top:6%" data-depth=".3"></i>
+    <i class="stone par w" style="--d:.5;--c:#a175c1;--s:28px;right:14%;top:40%" data-depth=".5"></i>
   </div>
   <img class="icon rv" src="apple-touch-icon.png" width="112" height="112" alt="">
   <h2 id="get-h" class="rv">Go gently now, <em>at your own pace</em></h2>

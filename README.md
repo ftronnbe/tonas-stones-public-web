@@ -21,9 +21,9 @@ One long sky, four parts, and only the store's own media: the App Store header f
 
 The **Smart App Banner** (`<meta name="apple-itunes-app" content="app-id=6842963432">`) gives Safari on iPhone and iPad its own "Open / Get" bar at the top. The badge links to <https://apps.apple.com/se/app/tonas-stones-colour-puzzle/id6842963432>.
 
-**Parallax** (`assets/js/site.js`): every `.par` element moves by its `data-depth` as it passes the middle of the screen (the hero's by the page's scroll), transforms only, one `requestAnimationFrame` per scroll, nothing off screen is touched, 0.65x on phones, nothing at all under reduced motion. The little floating stones are CSS tiles at different depths; the ones marked `.w` only appear on screens 700 px and wider.
+**Parallax**: every `.par` element moves by its depth (`--d`, also `data-depth`) as it passes the middle of the screen (the hero's by the page's scroll), 0.65x on phones, nothing at all under reduced motion. Where the browser has scroll-driven animations (Safari 26+, Chrome 115+) it is pure CSS (`animation-timeline: view()` / `scroll(root)`), run by the compositor, so it never lags behind the finger; elsewhere `assets/js/site.js` does the same sums on `requestAnimationFrame`. No `backdrop-filter` over the videos (it would be recomputed every video frame). The little floating stones are CSS tiles at different depths; the ones marked `.w` only appear on screens 700 px and wider.
 
-**Refreshing the media** (from the app repo's `fastlane/`):
+**Refreshing the media** (from the app repo's `fastlane/`). Every film comes twice: HEVC (`*.hevc.mp4`, `-c:v libx265 -tag:v hvc1`, crf 26 for the header, 33 for the preview: about half the size, what Safari picks) and H.264 for everything else:
 
 ```sh
 F=../Colore/fastlane
@@ -45,7 +45,7 @@ If the header film changes, sample its top and bottom edge colours again: the pa
 
 ## Weight
 
-A first visit on a phone transfers about 0.4 MB: the portrait film 270 kB, its poster 12 kB, the fonts 41 kB, the page with its CSS 6 kB, the script 2 kB, the badge 11 kB, the icon 25 kB. The preview (1.4 MB) loads only when it comes into view, the screenshots (14 to 23 kB each on a phone) as they near the screen.
+A first visit on an iPhone transfers about 0.3 MB: the portrait film 148 kB (HEVC), its poster 12 kB, the fonts 41 kB, the page with its CSS 6 kB, the script 2 kB, the badge 11 kB, the icon 25 kB. The preview (0.87 MB HEVC, 0.99 MB H.264) loads only when it comes into view, the screenshots (14 to 23 kB each on a phone) as they near the screen.
 
 ## Tona (the 3D kit, not on the start page now)
 
