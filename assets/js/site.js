@@ -59,6 +59,12 @@
       ctl.setAttribute('aria-pressed', String(userPaused));
       ctl.setAttribute('aria-label', userPaused ? 'Play the film' : 'Pause the film');
     };
+    // the first run starts 0.75 s in, so Tona's gondola is on its way in as the page opens; the loop after that is whole
+    let first = true;
+    const skip = () => { if (first && film.currentTime < 0.75) film.currentTime = 0.75; };
+    if (film.readyState >= 1) skip();
+    film.addEventListener('loadedmetadata', skip);
+    film.addEventListener('timeupdate', () => { if (!first) return; if (film.currentTime >= 0.75) first = false; else skip(); });
     film.addEventListener('playing', () => film.classList.add('on'));
     ctl.hidden = false;
     ctl.addEventListener('click', () => { userPaused = !userPaused; sync(); });
