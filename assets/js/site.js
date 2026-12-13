@@ -10,14 +10,16 @@
   const IO = 'IntersectionObserver' in window;
 
   /* ---------- parallax ---------- */
-  const items = [...document.querySelectorAll('.par')].map((el) => ({ el, d: parseFloat(el.dataset.depth) || 0, top: el.closest('.hero') !== null, base: 0, h: 0, y: 0 }));
+  // screenshot columns follow their grid as a whole (they wrap into two rows on a phone), with the depth the CSS gives them
+  const items = [...document.querySelectorAll('.par')].map((el) => ({ el, ref: el.classList.contains('col') ? el.parentElement : el, d: 0, top: el.closest('.hero') !== null, base: 0, h: 0, y: 0 }));
   let vh = innerHeight, scale = 1, queued = false;
   const measure = () => {
     vh = innerHeight;
     scale = innerWidth < 700 ? 0.65 : 1;                 // gentler on a phone
     for (const it of items) {
-      const r = it.el.getBoundingClientRect();
-      it.base = r.top + scrollY - it.y;                   // where it would be with no shift
+      it.d = parseFloat(getComputedStyle(it.el).getPropertyValue('--d')) || parseFloat(it.el.dataset.depth) || 0;
+      const r = it.ref.getBoundingClientRect();
+      it.base = r.top + scrollY - (it.ref === it.el ? it.y : 0);   // where it would be with no shift
       it.h = r.height;
     }
     frame();

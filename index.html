@@ -45,11 +45,15 @@ img,video{display:block;max-width:100%}
 .eyebrow{font:600 .74rem/1.2 var(--sans);letter-spacing:.32em;text-transform:uppercase}
 .par{will-change:transform;--k:1}
 @media (max-width:699px){.par{--k:.65}}
+@media (max-width:819px){.col:nth-child(odd){--d:.1!important}.col:nth-child(even){--d:-.1!important}.cols .col:nth-child(4){margin-top:0}.cols .col:nth-child(3){margin-top:-22%}.cols{align-items:start}}
 /* parallax: on browsers with scroll-driven animations (Safari 26+, Chrome 115+) it runs off the main thread;
    elsewhere assets/js/site.js does the same sums. y = (distance of the element's centre from the screen's middle) x depth */
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
   .par{animation:par linear both;animation-timeline:view()}
   .hero .par{animation-name:par-top;animation-timeline:scroll(root);animation-range:0 100vh}
+  /* the screenshot columns share one timeline (the grid's), so on a phone, where they wrap into two rows, a column never runs into the one above it */
+  .cols{view-timeline-name:--cols}
+  .col{animation-timeline:--cols}
 }}
 @keyframes par{from{transform:translate3d(0,calc((50vh + 50%) * var(--d) * var(--k) * -1),0)}to{transform:translate3d(0,calc((50vh + 50%) * var(--d) * var(--k)),0)}}
 @keyframes par-top{from{transform:none}to{transform:translate3d(0,calc(100vh * var(--d) * var(--k)),0)}}
@@ -151,7 +155,7 @@ html.rise .rv.in{opacity:1;translate:none}
 @media print{.stones,.filmctl,.sound{display:none}body{background:#fff}}
 </style>
 <script>document.documentElement.className = 'js';</script>
-<script src="assets/js/site.js?v=9" defer></script>
+<script src="assets/js/site.js?v=10" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
