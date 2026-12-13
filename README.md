@@ -12,44 +12,51 @@ Live: <https://ftronnbe.github.io/tonas-stones-public-web/>
 
 ## What the start page is
 
-Three short screens, one soft sky.
+One long sky, four parts, and only the store's own media: the App Store header film, the App Store preview and the App Store screenshots.
 
-1. **Tona** on her stone (the game's own rigged model, alive), the name, "a quiet game of colour" and the "Coming soon to the App Store" note.
-2. **Tona's story**: the five short rhymed pieces the game shows at first launch (`Story.introLines` in `Colory/Model/Story.swift` in the app repo), word for word and line for line, rising in softly one after another as they are reached; five CSS tiles settle into a row; the last piece is the refrain, "every colour has a place".
-3. **In the game**: (a) the gondola's own ride, recorded from the game (`assets/video/gondola.mp4`, 4.5 s muted loop, 156 kB; it downloads only when it nears the screen, plays only while visible, and stays a still poster under "Pause motion" or reduced motion); (b) the six App Store screenshots in a sideways strip (`assets/img/shots/*.webp`, 520 px, lazy-loaded; they carry their own captions, so the `alt` text repeats them); (c) the 30-second app preview (`assets/video/preview.mp4`, 1.2 MB, `preload="none"`, only loaded when played); (d) one line: free to play with a few ads, one small purchase removes them (no price, per Guideline 2.3.7). Then the footer: privacy policy, contact, © 2026 Linda Storvall and Filip Trönnberg.
+1. **The film**: the App Store header video (Tona's gondola passes, slows in the middle and waves; 8 s, loops seamlessly), the name, "a quiet game of colour" and Apple's "Download on the App Store" badge. Wide screens get the whole 21:9 frame (`assets/media/hero-wide.mp4`, 1920 px, 0.6 MB), portrait screens the middle of it (`hero-tall.mp4`, 720 x 846, 0.27 MB). Muted, `playsinline`, plays only while on screen; a button pauses it; under reduced motion it stays a still (`hero-*.webp`, shown as the film's background until the video plays).
+2. **The story beside the preview**: three couplets of Tona's story (`Story.introLines` in the app, word for word, one `<span>` per line) and the 24 s App Store preview in a phone (`assets/media/preview.mp4`, 600 px, 1.4 MB with its sound; `preload="none"`, loaded and played muted when it comes into view, "Sound on" unmutes; under reduced motion it gets ordinary controls and does not play by itself).
+3. **In the game**: the eight App Store screenshots, en-GB (they say "colour", like the site), in four columns (two on a phone) that drift against each other as you scroll. Tap one for the big picture (`<dialog>`). `shot-NAME-400.webp` and `shot-NAME.webp` (720 px) via `srcset`, lazy.
+4. **The end**: the icon, "Go gently now, at your own pace", free with a few ads and one small purchase (no price, per Guideline 2.3.7), the badge again. Then the footer: privacy policy, contact, © 2026 Linda Storvall and Filip Trönnberg.
 
-No chapters, no boards to play, no clip viewer, no feature list. Keep it that way: if something is added, something else goes.
+The **Smart App Banner** (`<meta name="apple-itunes-app" content="app-id=6842963432">`) gives Safari on iPhone and iPad its own "Open / Get" bar at the top. The badge links to <https://apps.apple.com/se/app/tonas-stones-colour-puzzle/id6842963432>.
 
-**Refreshing the pictures.** Screenshots and the preview come from the app repo's `fastlane/screenshots/en-US/iPhone-0N_*.jpg` and `fastlane/app_previews/en-US/*.mp4` (`cwebp -q 80 -resize 520 0` for the stills; `ffmpeg ... scale=396:-2 -crf 30 -c:a aac -b:a 56k` for the preview). The gondola loop is `xcrun simctl io <udid> recordVideo` of the app launched with `-seen -noads -noreminders -nobubble -nogifts -filmstory -gondolatrip`, cut at 3.0 to 7.5 s and cropped to the ride (`crop=1320:1470:0:330,scale=560:-2`). The favicon and the touch icon come from the app's Keeper icon preview (`Colory/Assets.xcassets/IconPreview-AppIcon.imageset`).
+**Parallax** (`assets/js/site.js`): every `.par` element moves by its `data-depth` as it passes the middle of the screen (the hero's by the page's scroll), transforms only, one `requestAnimationFrame` per scroll, nothing off screen is touched, 0.65x on phones, nothing at all under reduced motion. The little floating stones are CSS tiles at different depths; the ones marked `.w` only appear on screens 700 px and wider.
 
-**The words are the game's.** When the story changes in the app, change it here too, keeping one `<span>` per line. The name is set as a plain wordmark in the display serif until a logo is chosen.
+**Refreshing the media** (from the app repo's `fastlane/`):
+
+```sh
+F=../Colore/fastlane
+ffmpeg -i $F/header/header_video_3840x1646.mp4 -an -vf "fps=30,scale=1920:-2:flags=lanczos" -c:v libx264 -pix_fmt yuv420p -preset slow -crf 22 -movflags +faststart assets/media/hero-wide.mp4
+ffmpeg -i $F/header/header_video_3840x1646.mp4 -an -vf "fps=30,crop=1400:1646:1220:0,scale=720:-2:flags=lanczos" -c:v libx264 -pix_fmt yuv420p -preset slow -crf 22 -movflags +faststart assets/media/hero-tall.mp4
+ffmpeg -i $F/app_previews/en-US/00_journey_IPHONE_67.mp4 -vf "scale=600:-2:flags=lanczos" -c:v libx264 -pix_fmt yuv420p -preset slow -crf 27 -c:a aac -b:a 64k -movflags +faststart assets/media/preview.mp4
+# posters: a PNG frame (hero at 4.0 s, preview at 1.0 s) through cwebp; screenshots: cwebp -q 80 -resize 720 0 / -q 78 -resize 400 0 from $F/screenshots/en-GB
+```
+
+If the header film changes, sample its top and bottom edge colours again: the page's `--peach` and `--lilac` are those, so the film has no seam.
 
 ## Files
-- `index.html`: the start page, with its own small stylesheet inline (no render-blocking requests).
-- `privacy.html`, `404.html`: the plain pages, styled by `assets/css/style.css`. The policy mirrors what the app does (AdMob, the Remove Ads purchase, anonymous score stats, Game Center, iCloud, local reminders, TestFlight-only bug reports): **update it first when the app changes**, and keep its section ids (`#advertising`, `#purchases`, `#scores`, ...).
-- `assets/js/main.js`: the motion switch, the story's reveal, the motes in the sky, Tona's idle life and taps. Progressive enhancement only: everything reads without JavaScript.
-- `assets/js/tona.js`: the 3D part, bundled and minified from `tools/site3d.src.js` (the parts of three.js that one lit, shadowed, skinned mesh needs, the meshopt decoder, a 60-line reader for `tona.glb` instead of GLTFLoader, Tona's viewer). One WebGL canvas; it only draws while it is on screen and something moves.
-- `assets/js/links.js`: put the App Store URL in `appStore` and "Coming soon to the App Store" becomes a "Download on the App Store" button.
-- `assets/models/tona.glb`: Tona's mesh, skeleton, texture (WebP) and the idle clip, meshopt-compressed (188 kB; the game's file is 2.96 MB). `assets/models/clips/NAME.bin`: the 20 other clips the page plays, each in a small file of its own (5 to 39 kB), fetched the first time it is needed. `assets/models/clips.json`: the clip catalogue.
-- `assets/img/tona-idle.webp`: the picture shown while the model loads and when there is no JavaScript or no WebGL (7 kB). It is a frame of the viewer itself, taken at `poster.time` of the idle clip, and the model starts its idle at that same moment, so the cross-fade does not jump. Until then the picture breathes (CSS).
-- `assets/img/tona.webp` and the isometric SVGs: the still art of `privacy.html` and `404.html`. `assets/img/og-image.jpg`: the share picture (1200 x 630).
-- `assets/fonts`: Fraunces 400, upright and italic, self-hosted, SIL OFL (licence alongside). Everything else is set in the system's sans-serif.
-- No requests go to any other host: no CDN, no web fonts service, no analytics, no cookies. (The motion switch remembers its state in `localStorage`.)
+- `index.html`: the start page, with its own stylesheet inline. `assets/js/site.js`: parallax, the two films, the rise-in, the big picture. Everything reads without JavaScript.
+- `privacy.html`, `404.html`: the plain pages, styled by `assets/css/style.css`. The policy mirrors what the app does: **update it first when the app changes**, and keep its section ids (`#advertising`, `#purchases`, `#scores`, ...).
+- `assets/media/`: the films, their posters and the screenshots. `assets/img/app-store-badge.svg`: Apple's badge, unchanged (from Apple's marketing resources). `assets/img/og-image.jpg`: the share picture.
+- `assets/fonts`: Fraunces 400, upright and italic, self-hosted, SIL OFL. Everything else is set in the system's sans-serif.
+- No requests go to any other host: no CDN, no web fonts service, no analytics, no cookies.
+- Not on any page any more, kept for now: the live 3D Tona (`assets/js/tona.js`, `main.js`, `links.js`, `assets/models/`, `tools/`), described below. `big_wave` is gone from her set: its straight, raised arm reads as a salute (the game dropped it for the same reason, `TonaClips.swift`).
 
 ## Weight
 
-A first visit transfers about 400 kB (gzip for text, as GitHub Pages serves it): `tona.js` 141 kB, `tona.glb` 188 kB, two fonts 41 kB, the placeholder 7 kB, HTML with its CSS 4 kB, `main.js` 4 kB, the catalogue 2 kB, the favicon 2 kB, and one greeting clip (11 or 19 kB). The whole site is about 1.4 MB on disk, tools and tests included.
+A first visit on a phone transfers about 0.4 MB: the portrait film 270 kB, its poster 12 kB, the fonts 41 kB, the page with its CSS 6 kB, the script 2 kB, the badge 11 kB, the icon 25 kB. The preview (1.4 MB) loads only when it comes into view, the screenshots (14 to 23 kB each on a phone) as they near the screen.
 
-## Tona
+## Tona (the 3D kit, not on the start page now)
 
-She is the game's own model (`Colory/Tona/tona.glb` and `assets/meshy/TONA_CLIPS.md` in the app repo) with 21 of the game's 47 clips: the ones her idle life here uses.
+She is the game's own model (`Colory/Tona/tona.glb` and `assets/meshy/TONA_CLIPS.md` in the app repo) with 20 of the game's 47 clips: the ones her idle life here uses.
 
 | Use | Clips |
 |---|---|
 | Resting | `idle` (inside `tona.glb`; the game's `idle_calm`) |
 | Fidgets, every 5 to 14 seconds | `idle_shift`, `idle_sway`, `look_around`, `stretch`, `hand_rub`, `scratch_head`, `listen`, `wave` |
-| Hello when the page opens | `wave` or `big_wave` |
-| A tap | `hop`, `hop_cheer`, `thumbs_up`, `heart`, `big_wave`, `cheer`; five quick taps: `dance_joy` |
+| Hello when the page opens | `wave` |
+| A tap | `hop`, `hop_cheer`, `thumbs_up`, `heart`, `cheer`; five quick taps: `dance_joy` |
 | Left alone | `sit` (40 s), `lie_down` (70 s), `sleep` (92 s, with three small z's); woken by `wake_up`, `stand_up`, `hop` |
 
 - **Idle life** (`life()` in `main.js`): weighted fidgets, never the same twice in a row; the sleep ladder; any pointer, tap, key or scroll wakes her. It runs on the animation's own clock, so it stops while she is off screen, while the tab is hidden and while motion is paused, and it never interrupts a drag or another clip. `__tona.lives[0].log` in the console lists what she has done.
@@ -75,7 +82,7 @@ sh tools/build.sh /path/to/scratch .          # assets/js/tona.js, when tools/si
 
 ## Tests
 
-The first two are pasted into the console of the start page, with motion playing (or run through browser automation: `fetch('tools/tests/NAME.js').then((r) => r.text()).then(eval)`); they resolve to a report and throw nothing: check `pass`.
+These tests are for the 3D kit (no longer on the start page). The first two are pasted into the console of a page that runs it, with motion playing (or run through browser automation: `fetch('tools/tests/NAME.js').then((r) => r.text()).then(eval)`); they resolve to a report and throw nothing: check `pass`.
 
 - `tools/tests/head_stress.js` drives the head-follow through every direction, flips, NaN, a resize, a long pause and clip switches (sit, the floor poses, a hop, the dance) and checks every frame: the offset stays inside its clamp, never jumps, returns to rest, and a held pose does not drift. Last run: pass; 4126 frames, largest offset 59.0 degrees, sit drift 0.008 degrees.
 - `tools/tests/clip_check.js` plays every clip in the catalogue from the idle at 30 frames a second, with the pointer target swinging from side to side, and on every frame reads the head's turn against the chest (limit 70 degrees plus the 4 of slack the limiter allows and 2 for the spring), how far the head moved since the last frame (no spin, no pop where clips meet) and the lowest point of the skin above the stone (no more than 1.2% of her height below it, no floating unless the clip is a jump). Last run: all 21 pass; worst head turn 74.3 degrees (`idle_sway` with the follow at full stretch), deepest point 0.3% of her height.
@@ -83,7 +90,7 @@ The first two are pasted into the console of the start page, with motion playing
 
 ## Accessibility
 
-- All text on the start page is one dark ink (`#2b2140`) on the sky; the wordmark, the story and the footer never drop below 6.9:1.
-- One `h1` (the name), one `h2` (the story), `main` and `footer` landmarks, a skip link. Tona's canvas is decoration (`aria-hidden`); the picture under it carries the description.
-- "Pause motion", top right, stops everything that moves by itself. It starts paused when the system asks for reduced motion. Nothing scroll-jacks, nothing autoplays sound (there is none).
-- Works without JavaScript (the whole story, a still Tona) and without WebGL, in forced-colours mode, at 320 px wide and at 200% text size. Touch targets are at least 44 px; focus is always visible.
+- All text is one dark ink (`#2b2140`) on the sky (lilac, mist, rose, peach); the lowest pair is 7.4:1 (ink on lilac).
+- One `h1` (the name), an `h2` per part, `main` and `footer` landmarks, a skip link. The header film is decoration (`aria-hidden`); the preview and every screenshot carry a description (the screenshots repeat their own captions).
+- The looping header film has a pause button (it moves for more than five seconds). Under the system's reduced-motion setting nothing moves by itself: no parallax, no rise-in, the header film stays a still, the preview waits for its controls. Nothing scroll-jacks; no sound plays until "Sound on" is pressed.
+- Touch targets are at least 44 px; focus is always visible.

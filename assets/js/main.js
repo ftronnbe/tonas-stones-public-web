@@ -118,7 +118,7 @@
   ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart', 'scroll'].forEach((ev) => addEventListener(ev, stir, { passive: true }));
 
   // a tap on Tona: something happy, never the same twice in a row; five quick taps and she dances
-  const HAPPY = ['hop', 'hop_cheer', 'thumbs_up', 'heart', 'big_wave', 'cheer'];
+  const HAPPY = ['hop', 'hop_cheer', 'thumbs_up', 'heart', 'cheer'];
   function tappable(t) {
     let last = '', taps = [];
     t.canvas.addEventListener('tona-tap', () => {
@@ -141,7 +141,7 @@
     c.addEventListener('tona-ready', () => c.parentElement.classList.add('has-tona'));
     t.whenReady.then(() => {
       // a hello when the page opens (the clip is fetched once the first picture is up), then she is left to herself
-      const hello = Math.random() < .6 ? 'wave' : 'big_wave';
+      const hello = 'wave';
       t.preload([hello]);
       if (!calm) setTimeout(() => { if (t.clip === 'idle' && !calm) t.play(hello); }, 700);
       life(t); tappable(t);

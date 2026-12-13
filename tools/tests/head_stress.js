@@ -11,7 +11,7 @@
   const report = {}, lives = (window.__tona.lives || []).filter((L) => L.on); lives.forEach((L) => { L.on = false; });   // no fidgets while testing
   for (const [name, t] of Object.entries(window.__tona.tona)) {
     if (!t || !t.whenReady) continue;
-    await t.whenReady; await t.preload(['sit', 'wave', 'listen', 'hop', 'lie_down', 'sleep', 'wake_up', 'stand_up', 'dance_joy', 'big_wave', 'look_around', 'scratch_head', 'idle_sway', 'heart']);
+    await t.whenReady; await t.preload(['sit', 'wave', 'listen', 'hop', 'lie_down', 'sleep', 'wake_up', 'stand_up', 'dance_joy', 'look_around', 'scratch_head', 'idle_sway', 'heart']);
     const r = { frames: 0, maxOffset: 0, maxJump: 0, maxOffYaw: 0, maxOffPitch: 0, restError: 0, sitRestError: 0, nonFinite: 0, fails: [] };
     const hold = async (clip) => { t.play(clip); for (let i = 0; i < 40; i++) t.step(STEP); if (clip === 'sit') for (let i = 0; i < 200; i++) t.step(STEP); else t.speed(0); t.look(); for (let i = 0; i < 120; i++) t.step(STEP); return t.debug().q; };
     let base, prev;
@@ -45,7 +45,7 @@
     const s0 = t.debug().q; let drift = 0; for (let i = 0; i < 600; i++) { t.step(STEP); drift = Math.max(drift, ang(t.debug().q, s0)); } r.sitDrift = drift;
     if (drift > 0.05) r.fails.push(`sit: head drifted ${drift.toFixed(3)} deg while held`);
     // clip switches at full speed, with a target that keeps moving
-    t.speed(1); const clips = ['idle', 'sit', 'wave', 'sit', 'idle', 'scratch_head', 'look_around', 'sit', 'hop', 'idle', 'idle_sway', 'sit', 'idle', 'listen', 'big_wave', 'heart', 'hop', 'lie_down', 'sleep', 'wake_up', 'stand_up', 'dance_joy', 'look_around', 'sit', 'idle']; let live = 0, prevLive = null; prev = null;
+    t.speed(1); const clips = ['idle', 'sit', 'wave', 'sit', 'idle', 'scratch_head', 'look_around', 'sit', 'hop', 'idle', 'idle_sway', 'sit', 'idle', 'listen', 'heart', 'hop', 'lie_down', 'sleep', 'wake_up', 'stand_up', 'dance_joy', 'look_around', 'sit', 'idle']; let live = 0, prevLive = null; prev = null;
     for (const c of clips) { t.play(c); for (let i = 0; i < 70; i++) { t.look(Math.sin(i / 5), Math.cos(i / 7)); frame(STEP, false); const d = t.debug(); if (prevLive) live = Math.max(live, ang(d.qw, prevLive)); prevLive = d.qw; } }      // in the world: nothing may pop where clips meet
     r.maxLiveJump = live; t.look(); t.play('idle'); for (let i = 0; i < 90; i++) t.step(STEP);
     if (r.maxOffset > LIM) r.fails.push(`offset ${r.maxOffset.toFixed(1)} deg is over the limit`);

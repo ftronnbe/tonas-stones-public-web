@@ -38,7 +38,7 @@ const META = {
   hand_rub:     { once: 1 },
   listen:       { once: 1, head: 1 },
   wave:         { once: 1 },
-  big_wave:     { once: 1 },
+  // big_wave: removed, its straight raised arm reads as a salute (also gone from the game: TonaClips.swift)
   heart:        { once: 1, head: 1 },
   thumbs_up:    { once: 1 },
   hop:          { once: 1, head: 1 },
